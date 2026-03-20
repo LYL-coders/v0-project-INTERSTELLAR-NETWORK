@@ -2,18 +2,25 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Menu, X } from "lucide-react"
+import { Menu, X, Globe } from "lucide-react"
 import { Button } from "@/components/ui/button"
-
-const navItems = [
-  { name: "首页", href: "#" },
-  { name: "服务", href: "#services" },
-  { name: "关于我们", href: "#about" },
-  { name: "联系我们", href: "#contact" },
-]
+import { useI18n } from "@/lib/i18n"
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const { locale, setLocale, t } = useI18n()
+
+  const navItems = [
+    { name: t("nav.home"), href: "#" },
+    { name: t("nav.games"), href: "#games" },
+    { name: t("nav.about"), href: "#about" },
+    { name: t("nav.careers"), href: "#careers" },
+    { name: t("nav.contact"), href: "#contact" },
+  ]
+
+  const toggleLocale = () => {
+    setLocale(locale === "en" ? "zh" : "en")
+  }
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
@@ -42,12 +49,18 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center gap-4">
-            <Button variant="outline" size="sm">
-              登录
+          <div className="hidden md:flex items-center gap-3">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={toggleLocale}
+              className="gap-2"
+            >
+              <Globe className="h-4 w-4" />
+              {locale === "en" ? "中文" : "EN"}
             </Button>
             <Button size="sm">
-              联系我们
+              {t("header.contact")}
             </Button>
           </div>
 
@@ -75,11 +88,17 @@ export function Header() {
               </Link>
             ))}
             <div className="flex flex-col gap-2 pt-4 border-t border-border">
-              <Button variant="outline" size="sm">
-                登录
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={toggleLocale}
+                className="gap-2 justify-center"
+              >
+                <Globe className="h-4 w-4" />
+                {locale === "en" ? "切换到中文" : "Switch to English"}
               </Button>
               <Button size="sm">
-                联系我们
+                {t("header.contact")}
               </Button>
             </div>
           </nav>

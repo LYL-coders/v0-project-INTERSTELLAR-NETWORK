@@ -7,8 +7,8 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'INTERSTELLAR NETWORK TECHNOLOGY | 星际网络科技',
-  description: '星际网络科技 - 专业的网络技术解决方案提供商，致力于为企业提供创新的数字化转型服务',
+  title: 'INTERSTELLAR NETWORK TECHNOLOGY | Game Development Studio',
+  description: 'Leading game development studio creating immersive gaming experiences. From AAA titles to indie gems, we push the boundaries of interactive entertainment.',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -35,7 +35,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="zh-CN">
+    <html lang="en">
       <body className="font-sans antialiased">
         {children}
         <Analytics />

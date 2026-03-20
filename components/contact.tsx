@@ -6,29 +6,10 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Card, CardContent } from "@/components/ui/card"
 import { Mail, Phone, MapPin, Send } from "lucide-react"
-
-const contactInfo = [
-  {
-    icon: Mail,
-    label: "电子邮箱",
-    value: "contact@interstellar.tech",
-    href: "mailto:contact@interstellar.tech",
-  },
-  {
-    icon: Phone,
-    label: "联系电话",
-    value: "+86 400-888-8888",
-    href: "tel:+864008888888",
-  },
-  {
-    icon: MapPin,
-    label: "公司地址",
-    value: "上海市浦东新区科技园区88号",
-    href: "#",
-  },
-]
+import { useI18n } from "@/lib/i18n"
 
 export function Contact() {
+  const { t } = useI18n()
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -36,11 +17,30 @@ export function Contact() {
     message: "",
   })
 
+  const contactInfo = [
+    {
+      icon: Mail,
+      label: t("contact.email.label"),
+      value: "contact@interstellar.games",
+      href: "mailto:contact@interstellar.games",
+    },
+    {
+      icon: Phone,
+      label: t("contact.phone.label"),
+      value: "+1 (415) 888-8888",
+      href: "tel:+14158888888",
+    },
+    {
+      icon: MapPin,
+      label: t("contact.address.label"),
+      value: t("contact.address.value"),
+      href: "#",
+    },
+  ]
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    // Handle form submission
-    console.log("Form submitted:", formData)
-    alert("感谢您的留言！我们会尽快与您联系。")
+    alert(t("contact.form.success"))
     setFormData({ name: "", email: "", company: "", message: "" })
   }
 
@@ -49,13 +49,13 @@ export function Contact() {
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-primary text-sm font-medium tracking-wider uppercase">
-            联系我们
+            {t("contact.label")}
           </span>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-4 mb-6 text-balance">
-            准备好开启数字化转型了吗？
+            {t("contact.title")}
           </h2>
           <p className="text-muted-foreground text-lg leading-relaxed text-pretty">
-            无论您有任何技术需求或合作意向，我们的专业团队随时为您服务。
+            {t("contact.description")}
           </p>
         </div>
 
@@ -83,11 +83,11 @@ export function Contact() {
             <Card className="bg-card border-border mt-8">
               <CardContent className="p-6">
                 <h3 className="text-lg font-semibold text-foreground mb-4">
-                  工作时间
+                  {t("contact.hours.title")}
                 </h3>
                 <div className="space-y-2 text-muted-foreground">
-                  <p>周一至周五: 09:00 - 18:00</p>
-                  <p>技术支持: 7×24小时全天候服务</p>
+                  <p>{t("contact.hours.1")}</p>
+                  <p>{t("contact.hours.2")}</p>
                 </div>
               </CardContent>
             </Card>
@@ -99,11 +99,11 @@ export function Contact() {
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <label htmlFor="name" className="text-sm font-medium text-foreground">
-                      姓名
+                      {t("contact.form.name")}
                     </label>
                     <Input
                       id="name"
-                      placeholder="请输入您的姓名"
+                      placeholder={t("contact.form.name.placeholder")}
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       required
@@ -112,12 +112,12 @@ export function Contact() {
                   </div>
                   <div className="space-y-2">
                     <label htmlFor="email" className="text-sm font-medium text-foreground">
-                      邮箱
+                      {t("contact.form.email")}
                     </label>
                     <Input
                       id="email"
                       type="email"
-                      placeholder="请输入您的邮箱"
+                      placeholder={t("contact.form.email.placeholder")}
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       required
@@ -128,11 +128,11 @@ export function Contact() {
                 
                 <div className="space-y-2">
                   <label htmlFor="company" className="text-sm font-medium text-foreground">
-                    公司名称
+                    {t("contact.form.company")}
                   </label>
                   <Input
                     id="company"
-                    placeholder="请输入您的公司名称"
+                    placeholder={t("contact.form.company.placeholder")}
                     value={formData.company}
                     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                     className="bg-input border-border"
@@ -141,11 +141,11 @@ export function Contact() {
                 
                 <div className="space-y-2">
                   <label htmlFor="message" className="text-sm font-medium text-foreground">
-                    留言内容
+                    {t("contact.form.message")}
                   </label>
                   <Textarea
                     id="message"
-                    placeholder="请描述您的需求或问题..."
+                    placeholder={t("contact.form.message.placeholder")}
                     rows={5}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
@@ -156,7 +156,7 @@ export function Contact() {
                 
                 <Button type="submit" size="lg" className="w-full gap-2">
                   <Send className="h-4 w-4" />
-                  提交留言
+                  {t("contact.form.submit")}
                 </Button>
               </form>
             </CardContent>

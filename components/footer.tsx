@@ -1,34 +1,41 @@
-import Link from "next/link"
-import { Github, Linkedin, Twitter } from "lucide-react"
+"use client"
 
-const footerLinks = {
-  services: [
-    { name: "云计算服务", href: "#services" },
-    { name: "网络安全", href: "#services" },
-    { name: "大数据分析", href: "#services" },
-    { name: "软件开发", href: "#services" },
-  ],
-  company: [
-    { name: "关于我们", href: "#about" },
-    { name: "团队介绍", href: "#about" },
-    { name: "合作伙伴", href: "#" },
-    { name: "加入我们", href: "#" },
-  ],
-  support: [
-    { name: "技术支持", href: "#contact" },
-    { name: "文档中心", href: "#" },
-    { name: "常见问题", href: "#" },
-    { name: "联系我们", href: "#contact" },
-  ],
-}
+import Link from "next/link"
+import { Github, Linkedin, Twitter, Youtube, Twitch } from "lucide-react"
+import { useI18n } from "@/lib/i18n"
 
 const socialLinks = [
   { name: "GitHub", icon: Github, href: "#" },
   { name: "LinkedIn", icon: Linkedin, href: "#" },
   { name: "Twitter", icon: Twitter, href: "#" },
+  { name: "YouTube", icon: Youtube, href: "#" },
+  { name: "Twitch", icon: Twitch, href: "#" },
 ]
 
 export function Footer() {
+  const { t } = useI18n()
+
+  const footerLinks = {
+    games: [
+      { name: t("games.1.title"), href: "#games" },
+      { name: t("games.2.title"), href: "#games" },
+      { name: t("games.3.title"), href: "#games" },
+      { name: t("games.4.title"), href: "#games" },
+    ],
+    company: [
+      { name: t("footer.company.about"), href: "#about" },
+      { name: t("footer.company.team"), href: "#about" },
+      { name: t("footer.company.partners"), href: "#" },
+      { name: t("footer.company.careers"), href: "#careers" },
+    ],
+    support: [
+      { name: t("footer.support.help"), href: "#" },
+      { name: t("footer.support.docs"), href: "#" },
+      { name: t("footer.support.faq"), href: "#" },
+      { name: t("footer.support.contact"), href: "#contact" },
+    ],
+  }
+
   return (
     <footer className="bg-card border-t border-border">
       <div className="container mx-auto px-4 md:px-6 py-16">
@@ -45,9 +52,9 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-sm text-muted-foreground leading-relaxed mb-6 max-w-xs">
-              专业的网络技术解决方案提供商，致力于为企业提供创新的数字化转型服务。
+              {t("footer.description")}
             </p>
-            <div className="flex gap-4">
+            <div className="flex gap-3">
               {socialLinks.map((social) => (
                 <a
                   key={social.name}
@@ -62,9 +69,9 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-foreground mb-4">服务项目</h4>
+            <h4 className="font-semibold text-foreground mb-4">{t("footer.games")}</h4>
             <ul className="space-y-3">
-              {footerLinks.services.map((link) => (
+              {footerLinks.games.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
@@ -78,7 +85,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-foreground mb-4">关于公司</h4>
+            <h4 className="font-semibold text-foreground mb-4">{t("footer.company")}</h4>
             <ul className="space-y-3">
               {footerLinks.company.map((link) => (
                 <li key={link.name}>
@@ -94,7 +101,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-foreground mb-4">支持与帮助</h4>
+            <h4 className="font-semibold text-foreground mb-4">{t("footer.support")}</h4>
             <ul className="space-y-3">
               {footerLinks.support.map((link) => (
                 <li key={link.name}>
@@ -112,17 +119,14 @@ export function Footer() {
 
         <div className="border-t border-border mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-muted-foreground">
-            © 2024 INTERSTELLAR NETWORK TECHNOLOGY. All rights reserved.
+            © 2024 {t("footer.copyright")}
           </p>
           <div className="flex gap-6">
             <Link href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-              隐私政策
+              {t("footer.privacy")}
             </Link>
             <Link href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-              服务条款
-            </Link>
-            <Link href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-              ICP备案
+              {t("footer.terms")}
             </Link>
           </div>
         </div>
